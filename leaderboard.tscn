@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://iu3ugemb16rc"]
+
+[ext_resource type="Script" uid="uid://babxpu2dxcrax" path="res://leaderboard.gd" id="1_3ilyb"]
+
+[node name="Control" type="Control" unique_id=1485007649]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3ilyb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=67564845]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=250716977]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Leaderboard"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=498345871]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1261671201]
+layout_mode = 2
+text = "New score - "
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1625954108]
+layout_mode = 2
+text = "Username:"
+
+[node name="UserLineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=672906250]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+placeholder_text = "insert username"
+
+[node name="Score" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=310579454]
+layout_mode = 2
+text = "Score:"
+
+[node name="ScoreLineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=1072323845]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+placeholder_text = "insert score"
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=980800140]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1296763142]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemList" type="ItemList" parent="VBoxContainer/ScrollContainer" unique_id=44938911]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[connection signal="text_changed" from="VBoxContainer/HBoxContainer/UserLineEdit" to="." method="_on_text_changed"]
+[connection signal="text_changed" from="VBoxContainer/HBoxContainer/ScoreLineEdit" to="." method="_on_text_changed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]
